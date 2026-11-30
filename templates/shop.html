@@ -267,7 +267,7 @@
 import { db, collection, getDocs } from './js/firebase-config.js';
 import { renderCartDrawer, updateCartBadge, checkoutWhatsApp, wireAddToCart } from './js/cart.js';
 import { wireFavButtons, refreshFavButtons } from './js/favorites.js';
-import { DEFAULT_TREE, loadCategoryTree, renderCategoryMenu } from './js/categories.js';
+import { PUBLIC_DEFAULT_TREE, loadCategoryTree, renderCategoryMenu } from './js/categories.js';
 
 window.toggleNav = function(open){
   document.getElementById('drawer').classList.toggle('open',open);
@@ -289,9 +289,9 @@ window.toggleFilter = function(open){
 };
 
 // The menu categories are managed in the admin "Categories" tab (Firestore).
-// Until they load — or if they can't be read — the built-in DEFAULT_TREE is
-// used. See js/categories.js.
-let categoryTree = DEFAULT_TREE;
+// Until they load — or if they can't be read — the built-in public tree is
+// used. It omits empty ring categories; admin taxonomy remains unchanged.
+let categoryTree = PUBLIC_DEFAULT_TREE;
 let currentCategory = null;
 
 function escHtml(s){
