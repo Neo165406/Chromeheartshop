@@ -115,3 +115,11 @@ Property: `sc-domain:fashion1sta.com`. Latest complete returned period: **22–2
 - Focused fix in PR #107: `templates/product.html` only. Affects the client-only Product JSON-LD fallback path on `/product/:slug` pages when a product has no actual catalogue photo. Current Merchant Center feed rows all contain first-party image links, so no current feed product is expected to trigger the no-photo branch.
 - PR #107 merge/deployment status: pending at time of this log entry; preview checks passed, production status after merge still to be verified.
 - Highest priority after merge: once domain DNS is reachable, verify HTTP 200 and `image/*` for representative in-stock product image URLs (e.g. Black Gold Glasses and Retro Y2K Star Glasses), then re-fetch the live image sitemap and confirm its entries.
+
+
+### Post-merge verification — 2026-11-30
+- PR [#107](https://github.com/Neo165406/Chromeheartshop/pull/107) merged successfully at 2026-11-30 06:02:21 UTC using squash merge.
+- Merge commit: [`0fb3273`](https://github.com/Neo165406/Chromeheartshop/commit/0fb3273e81a61c0a201f45a51ea3dfaf6b872c51). The `main` branch points to this commit.
+- GitHub combined status for the merge commit reports Vercel `success`: [deployment](https://vercel.com/stardust-ce75/chromeheartshop/AuNBdn3magywuN9XKjxScMmT5yzf).
+- Post-merge live checks were retried for `/robots.txt`, `/sitemap.xml`, `/product/chrome-heart-black-gold`, and the in-stock Black Gold product image URL `/product-image/MAmt8pY8oi6F4w2QyOaj.jpg`. DNS resolution for `fashion1sta.com` failed in the available runtime for all four requests; HTTP status, live canonical behavior, sitemap content and image MIME type therefore remain unverified.
+- No further production code or catalog changes were made after the merge.
