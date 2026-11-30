@@ -21,6 +21,21 @@ export const DEFAULT_TREE = [
   { name: 'Clothing', subs: ['T-shirt'] }
 ];
 
+// The admin keeps the full default taxonomy. Public menus omit the Rings
+// sub-category while the live catalogue contains no ring products.
+const HIDDEN_PUBLIC_SUBCATEGORIES = new Set(['ring', 'rings']);
+function publicTree(tree){
+  return tree
+    .filter(cat => !HIDDEN_PUBLIC_SUBCATEGORIES.has(String(cat.name || '').trim().toLowerCase()))
+    .map(cat => ({
+      ...cat,
+      subs: Array.isArray(cat.subs)
+        ? cat.subs.filter(s => typeof s === 'string' && s.trim() && !HIDDEN_PUBLIC_SUBCATEGORIES.has(s.trim().toLowerCase())).map(s => s.trim())
+        : []
+    }));
+}
+export const PUBLIC_DEFAULT_TREE = publicTree(DEFAULT_TREE);
+
 // Same clean URLs the server uses (see CATEGORY_PATHS in api/shop-page.js).
 const CATEGORY_PATHS = {
   'Glasses': '/glasses',
@@ -32,7 +47,6 @@ const CATEGORY_PATHS = {
 // with SCOPE_PAGES in api/shop-page.js.
 const SUB_PAGES = [
   { path: '/bracelets', aliases: ['bracelets', 'bracelet'] },
-  { path: '/rings', aliases: ['rings', 'ring'] },
   { path: '/bandanas', aliases: ['bandana', 'bandanas'] },
   { path: '/chrome-heart-chains', aliases: ['chain', 'chains'] }
 ];
@@ -54,8 +68,8 @@ export function subHref(catName, sub){
 }
 
 // Returns the menu tree: [{ name, subs: [..] }, ...] with "New In" first.
-// Never throws — on any problem it returns DEFAULT_TREE itself (the same
-// object), so callers can tell "fell back" apart with a === check.
+// Never throws — on any problem it returns PUBLIC_DEFAULT_TREE itself (the same
+// object), so public callers can tell "fell back" apart with a === check.
 export async function loadCategoryTree(){
   try{
     const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Categories load timed out')), 6000));
@@ -64,11 +78,11 @@ export async function loadCategoryTree(){
       .map(d => d.data())
       .filter(c => c && typeof c.name === 'string' && c.name.trim())
       .sort((a, b) => ((Number(a.order) || 0) - (Number(b.order) || 0)) || a.name.localeCompare(b.name));
-    if(!cats.length) return DEFAULT_TREE;
-    return [{ name: 'New In', subs: [] }].concat(cats.map(c => ({
+    if(!cats.length) return PUBLIC_DEFAULT_TREE;
+    return publicTree([{ name: 'New In', subs: [] }].concat(cats.map(c => ({
       name: c.name.trim(),
       subs: Array.isArray(c.subs) ? c.subs.filter(s => typeof s === 'string' && s.trim()).map(s => s.trim()) : []
-    })));
+    }))));
   }catch(e){
     console.error('Categories load failed, using the default menu:', e);
     return DEFAULT_TREE;
