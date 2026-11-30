@@ -6,12 +6,12 @@
 // It shows the default menu straight away, then swaps in the categories from
 // Firestore once they arrive (nothing changes if they can't be read).
 
-import { DEFAULT_TREE, loadCategoryTree, renderCategoryMenu } from './categories.js';
+import { PUBLIC_DEFAULT_TREE, loadCategoryTree, renderCategoryMenu } from './categories.js';
 
 const el = document.getElementById('catTree');
 if(el){
-  renderCategoryMenu(el, DEFAULT_TREE);
+  renderCategoryMenu(el, PUBLIC_DEFAULT_TREE);
   loadCategoryTree().then(tree => {
-    if(tree !== DEFAULT_TREE) renderCategoryMenu(el, tree);
+    if(tree !== PUBLIC_DEFAULT_TREE) renderCategoryMenu(el, tree);
   });
 }
