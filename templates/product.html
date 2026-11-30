@@ -251,10 +251,12 @@ function updateSEOTags(product){
   if(typeof product.imageUrl === 'string' && /^https?:\/\//i.test(product.imageUrl) && !originalImages.includes(product.imageUrl)) {
     originalImages.unshift(product.imageUrl);
   }
-  const productImages = originalImages.length
-    ? originalImages.map((src, i) => `${SITE_URL}/product-image/${encodeURIComponent(product.id)}.jpg${i ? `?n=${i}` : ''}`)
-    : [`${SITE_URL}/og-image.png`];
-  const image = productImages[0];
+  // Keep the generic store image for social previews only. Product JSON-LD
+  // must omit image when this product has no actual catalogue photo.
+  const productImages = originalImages.map((src, i) =>
+    `${SITE_URL}/product-image/${encodeURIComponent(product.id)}.jpg${i ? `?n=${i}` : ''}`
+  );
+  const image = productImages[0] || `${SITE_URL}/og-image.png`;
   const seoTitle = isRedBandanaOverride
     ? 'Red Bandana Price in Bangladesh | FASHIONISTA'
     : isSilverRimlessOverride

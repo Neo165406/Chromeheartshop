@@ -6,7 +6,8 @@
 - Repository: [Neo165406/Chromeheartshop](https://github.com/Neo165406/Chromeheartshop), default branch `main`.
 - Latest main commit at audit start: [`143a4b3`](https://github.com/Neo165406/Chromeheartshop/commit/143a4b350ef847c14078bb01d6ada1f7d2bc3965), merged PR #105 (glasses category copy aligned with currently listed eyewear).
 - Open PRs at audit start: none returned by the connected GitHub listing.
-- Latest main commit status: Vercel context `success`; no separate test context was returned.
+- Latest main commit status: Vercel context `success`.
+- PR #107 code commit `43230a1`: Vercel context `success`; GitHub Actions `Fashionista product content audit` run [46360717736](https://github.com/Neo165406/Chromeheartshop/actions/runs/46360717736) completed successfully, including all job steps.
 - Prior weekly image baseline (15–21 Nov) matches the previous report: 0 clicks, 30 impressions, 0% CTR, average position 47.30.
 
 ### Search Console — Bangladesh
@@ -62,3 +63,55 @@ Property selected: `sc-domain:fashion1sta.com`. Connector's returned account/sit
 1. Confirm live HTTP 200 and `image/*` content type for representative primary and secondary `/product-image/` URLs.
 2. After direct Firestore inventory verification, remove or redirect the stale empty `/rings` landing-page copy if the catalogue still has no rings.
 3. Recheck Image Search after the next complete reporting window.
+
+
+## 2026-11-30 — Weekly autonomous SEO audit (run 4)
+
+### Repository state, PR and deployments
+- Repository scope: Fashionista only, `Neo165406/Chromeheartshop`; no other stores inspected.
+- Main HEAD at audit start: [`84892cd`](https://github.com/Neo165406/Chromeheartshop/commit/84892cd7bdf31fdb00f0fdf1bbd5f395e55ded9f), a work-log-only commit. GitHub combined status: Vercel `success`.
+- One open PR: [#107 — omit generic fallback from client Product image schema](https://github.com/Neo165406/Chromeheartshop/pull/107). Base `84892cd`; head `505d570`; feature branch `seo/client-product-schema-image-fallback-2026-11-30-v2`.
+- Full PR diff inspected: only `templates/product.html` and this work log. Template change removes `/og-image.png` from the client Product image array when no catalogue photo exists, while retaining it for OG/Twitter metadata. Product JSON-LD now omits `image` when there are no actual product images. No product records, price, stock, canonical, policy, cart, checkout or payment logic changed.
+- Static assertions passed: actual image URLs only in Product JSON-LD; generic social fallback retained; server-rendered `api/product-page.js` unchanged; real reviews are added to schema only when a non-empty reviews array is returned.
+- PR head checks: Vercel `success`; GitHub Actions `Fashionista product content audit` run [46360925566](https://github.com/Neo165406/Chromeheartshop/actions/runs/46360925566) completed successfully; audit job and all listed steps completed successfully.
+- PR metadata reports `mergeable: true`; no submitted reviews, no requested reviewers and no review threads. GitHub branch metadata reports `protected: false`, required status-check enforcement off, and repository rulesets endpoint returned an empty list. The dedicated branch-protection endpoint itself returned 403, so its detail view was unavailable.
+- PR was not yet merged at the time this entry was written. No production deployment from this PR is claimed.
+
+### Search Console — Bangladesh
+Property: `sc-domain:fashion1sta.com`. Latest complete returned period: **22–28 Nov 2026**; immediately preceding period: **15–21 Nov 2026**.
+
+**Image Search**
+- Latest: 0 clicks, 25 impressions, 0% CTR, average position 44.40.
+- Previous: 0 clicks, 30 impressions, 0% CTR, average position 47.30.
+- Change: impressions −16.7%; average position improved 2.90 positions; clicks unchanged at zero.
+- All seven days in 22–28 Nov returned daily rows. The 15–21 Nov period had no row for 17 Nov; it is not treated as a confirmed zero.
+- Leading latest queries returned: `chrome hearts glasses price in bangladesh` (4 impressions, position 30.75); `bandana` (2, 52); `bandana price in bd` (2, 56); `chrome heart chain` (2, 37.50); `chrome heart necklace` (1, 57); `bangladesh bracelet` (1, 37); `red bandana` (1, 80).
+- Leading latest landing pages: `/product/chrome-heart-black-gold` (4 impressions, position 30.75); `/product/chrome-heart-chain` (3, 44); `/product/red-bandana` (3, 64); `/bandanas` (2, 52); `/bracelets` (1, 37).
+- Query and page breakdowns are partial (13 of 25 impressions represented in each returned breakdown); absent rows are not asserted to be zero.
+
+**Web Search (separate from Image Search)**
+- Latest: 28 clicks, 216 impressions, 12.96% CTR, average position 9.86.
+- Previous: 9 clicks, 105 impressions, 8.57% CTR, average position 9.10.
+- Change: +19 clicks, +111 impressions, CTR +4.39 percentage points; average position worsened by 0.76.
+- Leading query: `y2k sunglasses price in bd` (24 impressions, 2 clicks, position 7.17). Other notable queries: `fashionista` (15 impressions, position 4.40); `y2k glasses price in bangladesh` (3 impressions, 1 click, position 5); `red bandana` (5 impressions, position 5.20); `chrome hearts rimless glasses price in bangladesh` (3 impressions, position 10).
+- Leading pages: homepage (29 impressions); `/product/retro-y2k-star-glass` (19 impressions, 1 click, position 7.42); `/glasses` (14 impressions, 2 clicks, position 8); `/product/red-bandana` (7 impressions, position 9); `/bandanas` (6 impressions, 1 click, position 19).
+
+### Current Merchant Center catalogue snapshot
+- Connected Google Merchant Center account returned 22 product rows, all with aggregated status `ELIGIBLE`; no product-issue rows were returned.
+- Feed counts: 5 glasses (2 in stock, 3 out of stock); 3 bandanas (all in stock); 3 bracelets (1 in stock, 2 out of stock); 1 clothing item (in stock); 10 other accessories. No ring product appeared in these 22 feed rows. This is Merchant Center feed evidence, not a direct Firestore inventory read.
+- All 22 returned products have first-party `/product-image/{id}.jpg` image links. Current feed image links and stock states were read-only; no catalog data was changed.
+
+### Technical audit and blockers
+- `robots.txt` source allows general crawling, blocks admin/checkout/saved pages, and references the no-www `https://fashion1sta.com/sitemap.xml`.
+- `vercel.json` keeps the www-to-no-www permanent redirect and clean `/product/:slug` rewrite. `api/_urls.js` preserves valid clean slugs and uses the legacy ID URL only when a product has no valid slug; the product handler issues a 301 from a legacy ID URL when a slug exists.
+- `api/sitemap.js` builds product image entries from actual Firestore `imageUrl` and unique `images[]` fields, using first-party `/product-image/{id}.jpg?n=` URLs. The Search Console Sitemaps read in this run returned only a null/empty placeholder row, so current submitted URL count and download time are unavailable. The prior work-log entry records 120 submitted URLs, 0 errors and 0 warnings, last downloaded 29 Nov 2026 07:52:30 UTC; that is historical, not a fresh confirmation.
+- `api/product-image.js` strips the image extension, resolves only an existing product ID, selects the requested image index, validates upstream MIME types (JPEG/PNG/WebP/GIF), and redirects images over 4 MB to the original. Live delivery remains unverified: both web fetch and direct curl failed DNS resolution for `fashion1sta.com`; no HTTP status or live MIME claim is made.
+- Server-rendered Product JSON-LD already uses actual catalogue image URLs only. Aggregate ratings/reviews are added only from a non-empty returned reviews array; no synthetic ratings are present in the inspected code.
+- Legacy `/rings` route/copy remains in `api/shop-page.js`; it is not included in the image/category sitemap list, empty scope pages are marked `noindex, follow`, and `/rings` is not promoted in inventory-filtered related links. Merchant Center returned no ring products, but direct Firestore inventory was not read; no ring-related copy or route was changed.
+- Google PageSpeed connector is available in the connector catalogue but has no connected account; Core Web Vitals/page-performance metrics are unavailable.
+- Homepage/category/product metadata and image alt helpers remain in source. No additional broad keyword or metadata edits were justified this run.
+
+### Change, affected URLs and next priority
+- Focused fix in PR #107: `templates/product.html` only. Affects the client-only Product JSON-LD fallback path on `/product/:slug` pages when a product has no actual catalogue photo. Current Merchant Center feed rows all contain first-party image links, so no current feed product is expected to trigger the no-photo branch.
+- PR #107 merge/deployment status: pending at time of this log entry; preview checks passed, production status after merge still to be verified.
+- Highest priority after merge: once domain DNS is reachable, verify HTTP 200 and `image/*` for representative in-stock product image URLs (e.g. Black Gold Glasses and Retro Y2K Star Glasses), then re-fetch the live image sitemap and confirm its entries.
