@@ -141,20 +141,20 @@ function cardMarkup(p, i, eager){
 
 const CATEGORY_SEO = {
   "New In": { title: "Fashionista BD New Arrivals | Y2K Accessories", desc: "Discover new Y2K accessories and streetwear at FASHIONISTA in Bangladesh. Browse current products and prices, with cash on delivery nationwide.", h1: "New Y2K Accessories and Streetwear", intro: "Discover recently added glasses, accessories and streetwear at FASHIONISTA. Compare current product photos, BDT prices and stock status before choosing a style.", faq: ["What is new at FASHIONISTA?", "How do I check product prices?", "Can I pay cash on delivery?"] },
-  "Glasses": { title: "Rimless Glasses for Men in Bangladesh | FASHIONISTA", desc: "Browse rimless glasses for men in Bangladesh at FASHIONISTA. Compare frame photos, available styles and current BDT prices, with cash on delivery nationwide.", h1: "Rimless Glasses and Sunglasses in Bangladesh", intro: "Browse rimless glasses for men and compare the available frame styles in Bangladesh. Check each listing’s current BDT price, product photos, stated frame details and stock before ordering. This collection also includes other fashion-inspired eyewear styles; use individual product pages for the exact design and colour. Do not assume lens type or fit from appearance.", faq: ["Where can I buy rimless glasses for men in Bangladesh?", "What are the available rimless glasses styles?", "How can I compare frame details and current prices?"] },
+  "Glasses": { title: "Glasses in Bangladesh | Styles & Prices | FASHIONISTA", desc: "Browse glasses in Bangladesh at FASHIONISTA. Compare available frame photos, visible designs and current BDT prices, with cash on delivery nationwide.", h1: "Glasses in Bangladesh", intro: "Browse the glasses currently listed at FASHIONISTA. Compare each listing’s current BDT price, product photos, visible frame shape and colour, and stock status before ordering. Use the product page for exact design details; do not assume lens type or fit from appearance.", faq: ["Where can I buy glasses in Bangladesh?", "How can I compare available glasses styles and prices?", "How do I check whether a glasses style is in stock?"] },
   "Accessories": { title: "Men’s Y2K Accessories in Bangladesh | FASHIONISTA", desc: "Shop men’s Y2K accessories in Bangladesh at FASHIONISTA: bracelets, chain necklaces and bandanas. See BDT prices and cash on delivery nationwide.", h1: "Men’s Chain Necklaces and Y2K Accessories", intro: "Browse chain necklaces, bracelets and bandanas for men’s Y2K and streetwear outfits. Compare product photos, current BDT prices and stock before ordering.", faq: ["What is the chain necklace price in Bangladesh?", "Can I find Chrome Heart-style chains?", "Can I pay cash on delivery?"] },
   "Clothing": { title: "Raglan T-Shirts & Streetwear Clothing in Bangladesh | FASHIONISTA", desc: "Browse raglan T-shirts, long sleeve shirts and casual streetwear at FASHIONISTA Bangladesh. Check product photos, available sizes and current BDT prices, with cash on delivery nationwide.", h1: "Raglan T-Shirts, Long Sleeve Shirts and Streetwear", intro: "Browse raglan T-shirts, raglan sleeve T-shirts, full sleeve T-shirts and casual streetwear at FASHIONISTA. Compare the raglan T-shirt price in Bangladesh, product photos, available sizes and current BDT prices on each listing. Check the stated sleeve design and size information before ordering.", faq: ["Where can I buy raglan T-shirts in Bangladesh?", "What is the raglan T-shirt price in Bangladesh?", "How can I check long sleeve T-shirt sizes?"] }
 };
 
 const CATEGORY_HEADINGS = {
   "New In": "New Arrivals in Bangladesh",
-  "Glasses": "Glasses and Sunglasses in Bangladesh",
+  "Glasses": "Glasses in Bangladesh",
   "Accessories": "Men’s Chain Necklaces and Y2K Accessories",
   "Clothing": "T-Shirts, Raglan Shirts and Streetwear in Bangladesh"
 };
 const CATEGORY_SUBHEADINGS = {
   "New In": "Recently added glasses, accessories and streetwear",
-  "Glasses": "Shop Y2K, retro and rimless glasses with current BDT prices in Bangladesh",
+  "Glasses": "Compare available frame styles, photos and current BDT prices",
   "Accessories": "Explore bracelets, bandanas and chain necklaces for Y2K and streetwear looks",
   "Clothing": "Compare T-shirts and raglan long sleeve styles with current BDT prices"
 };
@@ -230,7 +230,7 @@ const SCOPE_PAGES = {
     related: [
       { href: '/bandanas', text: 'Bandanas' },
       { href: '/chrome-heart-chains', text: 'Chrome Heart Chains' },
-      { href: '/glasses', text: 'Glasses and sunglasses' },
+      { href: '/glasses', text: 'Glasses' },
       { href: '/accessories', text: 'All accessories' },
       { href: '/shop', text: 'Shop everything' }
     ]
@@ -266,7 +266,7 @@ const SCOPE_PAGES = {
       { href: '/bracelets', text: 'Bracelets' },
       { href: '/bandanas', text: 'Bandanas' },
       { href: '/chrome-heart-chains', text: 'Chrome Heart Chains' },
-      { href: '/glasses', text: 'Glasses and sunglasses' },
+      { href: '/glasses', text: 'Glasses' },
       { href: '/accessories', text: 'All accessories' },
       { href: '/shop', text: 'Shop everything' }
     ]
@@ -308,7 +308,7 @@ const SCOPE_PAGES = {
     related: [
       { href: '/bracelets', text: 'Bracelets' },
       { href: '/chrome-heart-chains', text: 'Chrome Heart Chains' },
-      { href: '/glasses', text: 'Glasses and sunglasses' },
+      { href: '/glasses', text: 'Glasses' },
       { href: '/accessories', text: 'All accessories' },
       { href: '/shop', text: 'Shop everything' }
     ]
@@ -335,7 +335,7 @@ const SCOPE_PAGES = {
         'Open any listing to see its photos, price and description. Length, thickness and finish differ from piece to piece, so check those details on the product page before you order, and message us on WhatsApp through the <a href="/contact">contact page</a> if you need help deciding.'
       ]},
       { h: 'Styling a chain', p: [
-        'A chain looks sharpest over a plain black or white tee, a hoodie or an open shirt. Wear one on its own for a clean look, or layer two lengths for a stronger streetwear or gothic feel. <a href="/bracelets">Bracelets</a> and <a href="/glasses">sunglasses</a> are an easy match.'
+        'A chain looks sharpest over a plain black or white tee, a hoodie or an open shirt. Wear one on its own for a clean look, or layer two lengths for a stronger streetwear or gothic feel. <a href="/bracelets">Bracelets</a> and <a href="/glasses">glasses</a> are an easy match.'
       ]},
       { h: 'Ordering chains in Bangladesh', p: [
         'We deliver across Bangladesh and every order is cash on delivery, so you pay the courier when the parcel arrives. Delivery charges depend on whether you are inside or outside Dhaka; the <a href="/shipping">shipping info page</a> lists the current charges and timelines. If an item arrives damaged or incorrect, our <a href="/return-policy">return and exchange policy</a> explains what to do.'
@@ -344,7 +344,7 @@ const SCOPE_PAGES = {
     related: [
       { href: '/bracelets', text: 'Bracelets' },
       { href: '/bandanas', text: 'Bandanas' },
-      { href: '/glasses', text: 'Glasses and sunglasses' },
+      { href: '/glasses', text: 'Glasses' },
       { href: '/accessories', text: 'All accessories' },
       { href: '/shop', text: 'Shop everything' }
     ]
@@ -609,7 +609,7 @@ function applyInventoryCategoryDescription(html, category, inventory){
   const prices = rows.map(p => Number(p.price)).filter(n => Number.isFinite(n) && n > 0);
   if(!prices.length) return html;
   const from = ' from ৳' + Math.min(...prices);
-  const copy = category === 'Glasses' ? 'Sunglasses for men in Bangladesh at FASHIONISTA' + from + '. Compare rimless and retro styles. Cash on delivery in Dhaka and nationwide. Check stock first.' : category === 'Accessories' ? 'Accessories shop BD at FASHIONISTA' + from + '. Explore chain necklaces, bracelets and Y2K accessories. Cash on delivery nationwide. Compare photos and designs.' : category === 'Clothing' ? 'Streetwear clothing BD at FASHIONISTA' + from + '. Explore Y2K T-shirts and casual styles. Cash on delivery in Dhaka and nationwide. Check sizes first.' : 'New Y2K accessories at FASHIONISTA' + from + '. Browse current products in Bangladesh with cash on delivery nationwide. Explore the latest additions.';
+  const copy = category === 'Glasses' ? 'Glasses in Bangladesh at FASHIONISTA' + from + '. Compare available frame designs, photos and stock. Cash on delivery in Dhaka and nationwide.' : category === 'Accessories' ? 'Accessories shop BD at FASHIONISTA' + from + '. Explore chain necklaces, bracelets and Y2K accessories. Cash on delivery nationwide. Compare photos and designs.' : category === 'Clothing' ? 'Streetwear clothing BD at FASHIONISTA' + from + '. Explore Y2K T-shirts and casual styles. Cash on delivery in Dhaka and nationwide. Check sizes first.' : 'New Y2K accessories at FASHIONISTA' + from + '. Browse current products in Bangladesh with cash on delivery nationwide. Explore the latest additions.';
   const desc = copy.length <= 160 ? copy : copy.slice(0,157).replace(/\s+\S*$/, '') + '...';
   return applySeoHead(html, { title: CATEGORY_SEO[category].title, desc: desc }, SITE + categoryPath(category));
 }
@@ -723,29 +723,28 @@ const CATEGORY_CONTENT = {
     h2: "New arrivals at FASHIONISTA",
     paras: [
       "Browse newly added and featured pieces from FASHIONISTA, including eyewear, accessories and streetwear. Product cards show current prices in BDT and indicate when an item is out of stock.",
-      "Looking for something specific? Browse our <a href=\"/glasses\">sunglasses</a>, <a href=\"/accessories\">accessories</a> or <a href=\"/clothing\">clothing</a>."
+      "Looking for something specific? Browse our <a href=\"/glasses\">glasses</a>, <a href=\"/accessories\">accessories</a> or <a href=\"/clothing\">clothing</a>."
     ]
   },
   "Glasses": {
-    h2: "Glasses and sunglasses in Bangladesh",
+    h2: "Glasses in Bangladesh",
     paras: [
-      "Looking for glasses or sunglasses in Bangladesh? Explore everyday eyewear at FASHIONISTA, including Y2K-inspired, retro, star-shaped, rimless and Chrome Heart-style frames. Compare product photos, current BDT prices and stock status before opening a listing for full details.",
-      "Explore our <a href=\"/product/retro-y2k-star-glass\">retro Y2K star glasses</a> and compare them with <a href=\"/product/chrome-heart-rimless-gold\">Chrome Heart-style gold rimless glasses</a> and <a href=\"/product/chrome-heart-black-silver\">black and silver Chrome Heart-style glasses</a>. Each product page shows its current BDT price, photos and availability. Browse our <a href=\"/accessories\">Y2K accessories</a> to complete the look.",
-      "For Chrome Heart-style glasses in Bangladesh, compare the rimless gold and black-and-silver frame designs in the product galleries. These are fashion styles listed by FASHIONISTA; check each listing for its exact design, current price and stock before ordering."
+      "Browse the glasses currently listed at FASHIONISTA in Bangladesh. Compare each product’s photos, visible frame shape and colour, current BDT price and stock status before choosing a style.",
+      "Open a product page for the exact design and details. Do not assume lens type or fit from appearance; use the listing’s photos and description to compare the available styles. Complete the look with current <a href=\"/accessories\">accessories</a> from FASHIONISTA."
     ]
   },
   "Accessories": {
     h2: "Men’s bracelets, chain necklaces and streetwear accessories in Bangladesh",
     paras: [
       "Explore men’s bracelets, chain necklaces and bandanas for gothic, Y2K and streetwear outfits at FASHIONISTA. Each product listing shows photos, the current BDT price and stock status, so you can compare styles before ordering.",
-      "Browse our dedicated <a href=\"/bracelets\">bracelet collection</a>, <a href=\"/chrome-heart-chains\">chains</a> and <a href=\"/bandanas\">bandanas</a>, or explore <a href=\"/glasses\">sunglasses</a> and <a href=\"/clothing\">streetwear clothing</a>. Open any listing for product photos, current price and availability."
+      "Browse our dedicated <a href=\"/bracelets\">bracelet collection</a>, <a href=\"/chrome-heart-chains\">chains</a> and <a href=\"/bandanas\">bandanas</a>, or explore <a href=\"/glasses\">glasses</a> and <a href=\"/clothing\">streetwear clothing</a>. Open any listing for product photos, current price and availability."
     ]
   },
   "Clothing": {
     h2: "T-shirts and streetwear clothing in Bangladesh",
     paras: [
       "Shop T-shirts and streetwear clothing in Bangladesh at FASHIONISTA. Product pages show available sizes, current BDT prices and stock status, so check each listing before placing an order.",
-      "Check the size details on the product page and contact us if you need help before ordering. Complete the outfit with <a href=\"/glasses\">sunglasses</a>, <a href=\"/bracelets\">bracelets</a> or other <a href=\"/accessories\">accessories</a>."
+      "Check the size details on the product page and contact us if you need help before ordering. Complete the outfit with <a href=\"/glasses\">glasses</a>, <a href=\"/bracelets\">bracelets</a> or other <a href=\"/accessories\">accessories</a>."
     ]
   }
 };
