@@ -170,7 +170,7 @@ function wire(bar){
     const results = searchProducts(list, q);
     if(!results.length){
       if(drawer) drawer.classList.remove('searching');
-      out.innerHTML = `<p class="ss-empty">No products found for “${esc(q)}”. Try another word, like <b>ring</b>, <b>chain</b> or <b>glasses</b>.</p>`;
+      out.innerHTML = `<p class="ss-empty">No products found for “${esc(q)}”. Try another word, like <b>bandana</b>, <b>chain</b> or <b>glasses</b>.</p>`;
       return;
     }
     if(drawer) drawer.classList.add('searching');
