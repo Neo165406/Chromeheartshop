@@ -54,7 +54,7 @@ Property selected: `sc-domain:fashion1sta.com`. Connector's returned account/sit
 
 ### PR, checks and deployment
 - Feature branch: `seo/client-product-schema-image-fallback-2026-11-30`.
-- PR: pending creation.
+- PR: [#107 — omit generic fallback from client Product image schema](https://github.com/Neo165406/Chromeheartshop/pull/107). Superseded draft PR #106 was closed.
 - Merge: not performed. Branch-protection requirements are not readable by the connected integration; merge must wait for positively verified required checks/reviews and a mergeable PR.
 - Production deployment: no new production deployment claimed.
 
