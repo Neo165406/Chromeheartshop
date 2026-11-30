@@ -661,6 +661,11 @@ async function serveLandingPage(req, res, html, cfg){
   }catch(e){
     console.error('SSR landing page products fetch failed:', e);
     res.setHeader('Cache-Control', 'no-store');
+    if(cfg.path === '/rings'){
+      res.setHeader('Retry-After', '120');
+      res.status(503).send('Collection temporarily unavailable. Please try again shortly.');
+      return;
+    }
     const ua = String((req && req.headers && req.headers['user-agent']) || '');
     if(CRAWLER_UA.test(ua)){
       res.setHeader('Retry-After', '120');
@@ -682,11 +687,28 @@ async function serveLandingPage(req, res, html, cfg){
     .sort((a, b) => ((a.p.stock === 0) - (b.p.stock === 0)) || (a.idx - b.idx))
     .map(x => x.p);
 
-  const similar = products.filter(p => !inScope(p, cfg)).sort(() => Math.random() - 0.5).slice(0, 4);
-  html = applyScopePriceDescription(html, cfg, items);
+  const emptyRingPage = cfg.path === '/rings' && !items.length;
+  const pageCfg = emptyRingPage ? {
+    ...cfg,
+    label: 'Collection',
+    title: 'Collection unavailable | FASHIONISTA',
+    desc: 'No products are currently listed in this collection. Browse available accessories at FASHIONISTA.',
+    h1: 'Collection currently unavailable',
+    sub: 'Browse available accessories at FASHIONISTA'
+  } : cfg;
+  if(emptyRingPage){
+    html = applySeoHead(html, { title: pageCfg.title, desc: pageCfg.desc }, url);
+    html = setTextById(html, 'pageTitle', 'h1', esc(pageCfg.h1));
+    html = setTextById(html, 'pageSub', 'p', esc(pageCfg.sub));
+    res.setHeader('X-Robots-Tag', 'noindex, follow');
+  }
 
-  const head = [LANDING_CSS, landingJsonLd(cfg, items)];
-  // A landing page with no products would be a thin page: keep it out of the index.
+  const similar = emptyRingPage ? [] : products.filter(p => !inScope(p, cfg)).sort(() => Math.random() - 0.5).slice(0, 4);
+  if(!emptyRingPage) html = applyScopePriceDescription(html, cfg, items);
+
+  const head = [LANDING_CSS];
+  if(!emptyRingPage) head.push(landingJsonLd(pageCfg, items));
+  // Empty collections are not indexable; /rings also returns a truthful 404 until stock exists.
   if(!items.length) head.push('<meta name="robots" content="noindex, follow">');
   html = html.replace('</head>', () => head.join('\n') + '\n</head>');
 
@@ -694,23 +716,31 @@ async function serveLandingPage(req, res, html, cfg){
   html = html.replace('<div class="grid" id="shopGrid"></div>', () => `<div class="grid" id="shopGrid">${gridInner}</div>`);
   // Put useful category copy before the filter controls in the document order,
   // so search engines are less likely to build snippets from filter UI labels.
-  html = html.replace('<div class="cats" id="catFilters"></div>', () => introMarkup(cfg, items.length) + '<div class="cats" id="catFilters"></div>');
+  const introHtml = emptyRingPage
+    ? '<div class="cat-intro"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/accessories">Accessories</a></nav><p>No ring products are currently listed. Browse <a href="/accessories">available accessories</a> or <a href="/shop">all products</a>.</p></div>'
+    : introMarkup(pageCfg, items.length);
+  html = html.replace('<div class="cats" id="catFilters"></div>', () => introHtml + '<div class="cats" id="catFilters"></div>');
   if(!items.length){
+    const emptyMessage = emptyRingPage
+      ? '<p class="empty-state" id="emptyState">No products are currently listed in this collection. Browse <a href="/accessories">available accessories</a>.</p>'
+      : '<p class="empty-state" id="emptyState">No products in this category yet — check back soon.</p>';
     html = html.replace(
       '<p class="empty-state" id="emptyState" style="display:none;">No products in this category yet — check back soon.</p>',
-      () => '<p class="empty-state" id="emptyState">No products in this category yet — check back soon.</p>'
+      () => emptyMessage
     );
   }
 
-  html = html.replace('<section class="collection" id="similarSection">', () => supportingCopyMarkup(cfg, items, products) + '\n<section class="collection" id="similarSection">');
-  html = injectSimilar(html, similar, cardMarkup);
+  if(!emptyRingPage){
+    html = html.replace('<section class="collection" id="similarSection">', () => supportingCopyMarkup(pageCfg, items, products) + '\n<section class="collection" id="similarSection">');
+    html = injectSimilar(html, similar, cardMarkup);
+  }
 
-  html = html.replace('<script type="module">', () => scopeScript(cfg, items.map(p => p.id)) + '<script type="module">');
+  html = html.replace('<script type="module">', () => scopeScript(pageCfg, items.map(p => p.id)) + '<script type="module">');
   const ssrDataScript = `<script type="application/json" id="__SSR_DATA__">${JSON.stringify({ products, similar }).replace(/</g,'\\u003c')}</script>\n`;
   html = html.replace('<script type="module">', () => ssrDataScript + '<script type="module">');
 
   res.setHeader('Cache-Control', 's-maxage=60, stale-while-revalidate=600');
-  res.status(200).send(html);
+  res.status(emptyRingPage ? 404 : 200).send(html);
 }
 
 // ---------- SEO: category intro text ----------
