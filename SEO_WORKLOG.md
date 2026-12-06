@@ -123,3 +123,22 @@ Property: `sc-domain:fashion1sta.com`. Latest complete returned period: **22–2
 - GitHub combined status for the merge commit reports Vercel `success`: [deployment](https://vercel.com/stardust-ce75/chromeheartshop/AuNBdn3magywuN9XKjxScMmT5yzf).
 - Post-merge live checks were retried for `/robots.txt`, `/sitemap.xml`, `/product/chrome-heart-black-gold`, and the in-stock Black Gold product image URL `/product-image/MAmt8pY8oi6F4w2QyOaj.jpg`. DNS resolution for `fashion1sta.com` failed in the available runtime for all four requests; HTTP status, live canonical behavior, sitemap content and image MIME type therefore remain unverified.
 - No further production code or catalog changes were made after the merge.
+
+
+## 2026-12-07 — Buyer-intent query alignment (bandanas and bracelets)
+
+### Evidence and limitation
+- Target queries from the latest previously shared query review: bandana price in BD / bandana for men in BD, and bracelet for men in BD. The last available query snapshot in the project log is historical; a fresh Search Console pull on this run was blocked by Windsor.ai's Free-plan account cap (7 connected accounts versus 1 allowed). No current rank or traffic change is claimed.
+- Existing live-catalogue-backed landing pages were used; no products, prices, stock, policies, orders, checkout or customer data were changed.
+
+### Changes
+- `api/shop-page.js`: aligned the `/bandanas` title, description, H1/subheading and FAQ question with bandana price intent in BD; clarified the price comparison copy. Aligned the `/bracelets` title and dynamic FAQ with men’s bracelet / price intent in BD.
+- `api/product-page.js`: aligned the two verified bracelet product SEO titles, descriptions, supporting headings, body copy and FAQ questions with the men’s bracelet price intent. Existing product values remain dynamically rendered; no material or authenticity claims added.
+
+### Validation
+- Static source assertions are required for title/description length, query wording, FAQ targeting, and preservation of dynamic price/stock rendering. Production HTTP and ranking verification remain blocked until DNS/Search Console access is available.
+
+### PR / deployment
+- Branch: `seo/buyer-intent-bandana-bracelet-2026-12-07`.
+- PR and deployment status: pending.
+- Next: validate the changed files, then verify live snippets and query/page performance after Google recrawls.
