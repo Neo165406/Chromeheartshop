@@ -669,18 +669,18 @@ const PRODUCT_CONTENT_OVERRIDES = {
     faq: 'What is the current Spider Pendant price in Bangladesh?'
   },
   'chrome-heart-bracelet': {
-    title: 'Men’s Bracelet Design & Price in Bangladesh | FASHIONISTA',
-    description: 'Explore this men’s bracelet design at FASHIONISTA Bangladesh. Check the product photos, current BDT price and stock, with cash on delivery nationwide.',
-    h2: 'Men’s Bracelet Design and Price in Bangladesh',
-    body: 'Explore this men’s bracelet design in FASHIONISTA’s streetwear accessories collection. Review the product photos for its exact design and finish, then check the current bracelet price in Bangladesh and stock status before ordering.',
-    faq: 'Where can I buy men’s bracelet designs in Bangladesh?'
+    title: 'Bracelet for Men in BD | Price & Design | FASHIONISTA',
+    description: 'Shop this men’s bracelet at FASHIONISTA in Bangladesh. Check its current BDT price, product photos and stock, with cash on delivery nationwide.',
+    h2: 'Bracelet for Men: Design and Price in BD',
+    body: 'Looking for a bracelet for men in BD? Explore this design in FASHIONISTA’s streetwear accessories collection. Review the product photos for its exact design and finish, then check the current BDT price and stock status before ordering.',
+    faq: 'What is the bracelet price in BD?'
   },
   'chrome-heart-bracelet-2': {
-    title: 'Men’s Bracelet Design and Price in BD | FASHIONISTA',
-    description: 'Compare this men’s bracelet design at FASHIONISTA Bangladesh. View product photos, current BDT price and availability, with cash on delivery nationwide.',
-    h2: 'Men’s Bracelet Design in Bangladesh',
-    body: 'This bracelet is a separate design in FASHIONISTA’s accessories collection. Review its product gallery and compare the current BDT price and stock with other men’s bracelet styles before ordering.',
-    faq: 'How much does this men’s bracelet cost in Bangladesh?'
+    title: 'Men’s Bracelet Price in BD | Streetwear Style | FASHIONISTA',
+    description: 'Compare this men’s bracelet at FASHIONISTA Bangladesh. View product photos, current BDT price and availability, with cash on delivery nationwide.',
+    h2: 'Men’s Bracelet Price in BD',
+    body: 'Looking for a men’s bracelet in BD? This is a separate design in FASHIONISTA’s accessories collection. Review its product gallery and compare the current BDT price and stock with other bracelet styles before ordering.',
+    faq: 'How much does this men’s bracelet cost in BD?'
   },
   'chrome-heart-black-silver': {
     title: 'Chrome Heart-Style Black and Silver Glasses Price in BD | FASHIONISTA',
@@ -758,8 +758,8 @@ const PRODUCT_META_OVERRIDES = {
     "description": "Shop the red bandana at FASHIONISTA in Bangladesh. Check product photos, current BDT {price} and stock, and order with cash on delivery nationwide."
   },
   "chrome-heart-bracelet": {
-    "title": "Men’s Bracelet Design & Price in Bangladesh | FASHIONISTA",
-    "description": "Explore this men’s bracelet design at FASHIONISTA Bangladesh. Check product photos, current BDT {price} and stock, with cash on delivery nationwide."
+    "title": "Bracelet for Men in BD | Price & Design | FASHIONISTA",
+    "description": "Shop this men’s bracelet at FASHIONISTA in Bangladesh. Check its current BDT {price}, product photos and stock, with cash on delivery nationwide."
   },
   "chrome-heart-rimless-gold": {
     "title": "Gold Rimless Glasses for Men Price in Bangladesh | FASHIONISTA",
@@ -802,8 +802,8 @@ const PRODUCT_META_OVERRIDES = {
     "description": "Shop the Spider Pendant at FASHIONISTA in Bangladesh. Check photos, current BDT {price} and stock, with cash on delivery nationwide."
   },
   "chrome-heart-bracelet-2": {
-    "title": "Streetwear Bracelet Design Price in Bangladesh | FASHIONISTA",
-    "description": "Explore this men’s streetwear bracelet at FASHIONISTA. Check product photos, current BDT {price} and stock, with cash on delivery nationwide."
+    "title": "Men’s Bracelet Price in BD | Streetwear Style | FASHIONISTA",
+    "description": "Compare this men’s bracelet at FASHIONISTA Bangladesh. View product photos, current BDT {price} and stock, with cash on delivery nationwide."
   },
   "chrome-heart-rimless-silver": {
     "title": "Silver Rimless Glasses for Men Price in Bangladesh | FASHIONISTA",
