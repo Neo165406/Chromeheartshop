@@ -142,3 +142,11 @@ Property: `sc-domain:fashion1sta.com`. Latest complete returned period: **22–2
 - Branch: `seo/buyer-intent-bandana-bracelet-2026-12-07`.
 - PR and deployment status: pending.
 - Next: validate the changed files, then verify live snippets and query/page performance after Google recrawls.
+
+
+### Post-merge verification — 2026-12-07
+- PR [#108](https://github.com/Neo165406/Chromeheartshop/pull/108) merged successfully by squash.
+- Merge commit: [`f1953bb`](https://github.com/Neo165406/Chromeheartshop/commit/f1953bb8254778cf52c5608816d85f69974d9aef).
+- GitHub combined status for the merge commit reports Vercel `success`: [deployment](https://vercel.com/stardust-ce75/chromeheartshop/6yuCVdaraU5bipYmWnL3iVnwSsjg).
+- Attempts to open the four affected production URLs through the available web/runtime clients failed with an inaccessible-domain response. The successful Vercel status is confirmed, but rendered production HTML and live meta tags were not independently verified.
+- Fresh Search Console data remains blocked by Windsor.ai Free-plan account limits (7 connected accounts versus 1 allowed). Recheck rankings and clicks after access is restored and Google recrawls the pages.
