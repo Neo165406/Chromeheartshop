@@ -197,8 +197,8 @@ const SCOPE_PAGES = {
     path: '/bracelets',
     label: 'Bracelets',
     aliases: ['bracelets', 'bracelet'],
-    title: 'Bracelet for Men in Bangladesh | Price in BD | FASHIONISTA',
-    desc: 'Shop bracelets for men in Bangladesh at FASHIONISTA. Compare designs, product details and current bracelet prices in BDT, with cash on delivery nationwide.',
+    title: 'Bracelet for Men in BD | Price in Bangladesh | FASHIONISTA',
+    desc: 'Shop men’s bracelets in Bangladesh at FASHIONISTA. Compare current bracelet prices in BD, product photos and stock, with cash on delivery nationwide.',
     h1: 'Bracelet for Men in Bangladesh',
     sub: 'Compare men’s bracelet styles and current prices in Bangladesh',
     intro: [
@@ -275,13 +275,13 @@ const SCOPE_PAGES = {
     path: '/bandanas',
     label: 'Bandanas',
     aliases: ['bandana', 'bandanas'],
-    title: 'Bandana Price in Bangladesh | Red, Green & Pink | FASHIONISTA',
-    desc: 'Shop red, green and pink bandanas in Bangladesh at FASHIONISTA. Compare current BDT prices, prints and stock, with cash on delivery nationwide.',
-    h1: 'Shop Bandanas in Bangladesh',
-    sub: 'Compare red, green and pink bandanas with current BDT prices',
+    title: 'Bandana Price in BD | Red, Green & Pink | FASHIONISTA',
+    desc: 'Compare red, green and pink bandana prices in BD at FASHIONISTA. Check product photos, current BDT prices and stock, with cash on delivery nationwide.',
+    h1: 'Bandana Price in Bangladesh',
+    sub: 'Compare red, green and pink bandana prices in BD',
     intro: [
       'Browse red, green and pink bandanas at FASHIONISTA in Bangladesh. Compare product photos, current BDT prices and stock status before ordering. If you are looking for a bandana for men in BD, compare the available colours and prints in the live listings.',
-      'Compare bandana prices in Bangladesh using the live BDT prices and stock shown on each product page. Check the red bandana price, green bandana price and pink bandana price before choosing a colour. Style your bandana as a headband, neck scarf or bag accessory, then order with cash on delivery across Bangladesh.'
+      'Compare the bandana price in BD using the live BDT prices and stock shown on each product page. Check the red bandana price, green bandana price and pink bandana price before choosing a colour. Style your bandana as a headband, neck scarf or bag accessory, then order with cash on delivery across Bangladesh.'
     ],
     highlights: [
       { heading: 'Printed bandanas', text: 'These listings mention a print, paisley or pattern in their name or description:', test: s => /print|paisley|pattern/i.test(s) },
@@ -432,7 +432,7 @@ function introMarkup(cfg, count){
 function scopeFaqMarkup(cfg, items){
   const prices = items.map(p => Number(p.price)).filter(n => Number.isFinite(n) && n > 0);
   const range = prices.length ? 'Current listed prices range from BDT ' + Math.min(...prices) + ' to BDT ' + Math.max(...prices) + '.' : 'Open a product listing to see its current price and availability.';
-  const q = cfg.path === '/bracelets' ? 'What is the bracelet price in Bangladesh?' : cfg.path === '/bandanas' ? 'Which bandana colours are available?' : 'What is the chain necklace price in Bangladesh?';
+  const q = cfg.path === '/bracelets' ? 'What is the bracelet price in BD?' : cfg.path === '/bandanas' ? 'What is the bandana price in BD?' : 'What is the chain necklace price in Bangladesh?';
   const faqs = [[q, range + ' Check each listing for exact product details.'], ['Can I pay cash on delivery?', 'Yes. FASHIONISTA offers cash on delivery across Bangladesh, including Dhaka.'], ['How can I check product details?', 'Open a product page to view photos, current price and stock status.']];
   const html = faqs.map(([q,a]) => '<h3>' + q + '</h3><p>' + a + '</p>').join('\n');
   const schema = { '@context':'https://schema.org', '@type':'FAQPage', mainEntity:faqs.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) };
