@@ -280,7 +280,7 @@ const SCOPE_PAGES = {
     h1: 'Bandana Price in Bangladesh',
     sub: 'Compare red, green and pink bandana prices in BD',
     intro: [
-      'Browse red, green and pink bandanas at FASHIONISTA in Bangladesh. Compare product photos, current BDT prices and stock status before ordering. If you are looking for a bandana for men in BD, compare the available colours and prints in the live listings.',
+      'Browse red, green and pink bandanas at FASHIONISTA in Bangladesh. Compare product photos, current BDT prices and stock status before ordering. If you are looking for a bandana for men in BD, compare the current price, available colours and prints in the live listings.',
       'Compare the bandana price in BD using the live BDT prices and stock shown on each product page. Check the red bandana price, green bandana price and pink bandana price before choosing a colour. Style your bandana as a headband, neck scarf or bag accessory, then order with cash on delivery across Bangladesh.'
     ],
     highlights: [
