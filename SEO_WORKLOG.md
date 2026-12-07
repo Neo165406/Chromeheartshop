@@ -150,3 +150,38 @@ Property: `sc-domain:fashion1sta.com`. Latest complete returned period: **22–2
 - GitHub combined status for the merge commit reports Vercel `success`: [deployment](https://vercel.com/stardust-ce75/chromeheartshop/6yuCVdaraU5bipYmWnL3iVnwSsjg).
 - Attempts to open the four affected production URLs through the available web/runtime clients failed with an inaccessible-domain response. The successful Vercel status is confirmed, but rendered production HTML and live meta tags were not independently verified.
 - Fresh Search Console data remains blocked by Windsor.ai Free-plan account limits (7 connected accounts versus 1 allowed). Recheck rankings and clicks after access is restored and Google recrawls the pages.
+
+
+## 2026-12-07 — Scheduled weekly SEO run 5
+
+### Repository, PRs and deployment
+- Scope limited to Fashionista / `Neo165406/Chromeheartshop`.
+- Reviewed current `main` source, prior work log, recent PR history and open-PR search. PR [#108](https://github.com/Neo165406/Chromeheartshop/pull/108) is merged; repository search returned no open PRs.
+- PR #108 changes were inspected against base `e6cffb23`: `api/shop-page.js`, `api/product-page.js` and `SEO_WORKLOG.md` only. Changes are limited to buyer-intent page copy/metadata and FAQs for existing bandana and bracelet landing/product pages. No catalog, stock, price, policy, checkout or URL-routing mutation is evident in the changed-file summary.
+- PR head `c359309087068ee717f1073d23ef0f40651af123` reports Vercel `success`; merged commit `f1953bb8254778cf52c5608816d85f69974d9aef` also reports Vercel `success`: [deployment](https://vercel.com/stardust-ce75/chromeheartshop/6yuCVdaraU5bipYmWnL3iVnwSsjg).
+- PR #108 review-thread query returned no threads and review list returned no submitted reviews. This is recorded as connector output, not as a separate human approval.
+
+### Search Console availability
+- Connected property `sc-domain:fashion1sta.com` is present in the Search Console connector account list.
+- Bangladesh Image Search and Web Search pulls for 23 Nov–6 Dec 2026 were attempted using the connected property. Windsor.ai rejected the read because 7 connected accounts are active (6 Search Console + 1 Merchant Center) while the Free plan allows 1 account. No Search Console metrics were returned.
+- Therefore clicks, impressions, CTR, average position, query/page rows, indexing signals and current sitemap metrics are **unavailable**, not zero. No comparison or ranking claim is made for 30 Nov–6 Dec versus 23–29 Nov.
+- Current Merchant Center inventory could not be refreshed either because the same connector-wide read restriction applies. Prior catalogue counts are not reused as current inventory evidence for this run.
+
+### Source checks performed
+- `robots.txt`: allows general crawling, disallows `/admin.html`, `/checkout.html`, `/saved.html`, and references `https://fashion1sta.com/sitemap.xml`.
+- `vercel.json`: retains permanent www-to-no-www redirect, clean `/product/:slug` rewrite, sitemap rewrite and first-party `/product-image/:id` rewrite.
+- `api/_urls.js`: valid clean slugs remain the product path; legacy ID URLs remain for products without valid slugs.
+- `api/sitemap.js`: image entries are derived from real Firestore `imageUrl` and unique `images[]` fields; no invented image entries were found in source.
+- `api/product-image.js`: resolves product image URLs by product ID and image index, accepts only supported image MIME types, returns 404 for absent images and 502 on upstream failures. This is source inspection only.
+- `api/product-page.js` and `templates/product.html`: Product image schema uses actual image arrays; generic OG image fallback is separate. Review/rating schema is conditional on actual returned reviews.
+- `api/shop-page.js`: existing category copy now includes Bangladesh price intent for bandanas and men’s bracelets. The legacy rings scope still exists in source, but no ring SEO edits were made; current inventory could not be re-verified this run.
+- Live requests to `/robots.txt`, `/sitemap.xml` and a representative product page were attempted via the available web client; all were inaccessible. Live HTTP status, canonical output, sitemap XML, image MIME type and production-rendered metadata remain unverified.
+- PageSpeed/Core Web Vitals account data is unavailable; no connected PageSpeed account was established in this run.
+
+### Changes, affected URLs and blockers
+- No production SEO code changes were warranted because current Search Console data and current inventory evidence were unavailable. No new feature branch or PR was created.
+- PR #108 affected `/bandanas`, `/bracelets`, and the two existing bracelet product pages identified in that PR's body. Deployment status is confirmed successful; rendered production URLs are not independently verified.
+- No products, prices, stock, customer/order data, payment, cart, checkout, credentials, security settings or business policies were touched.
+
+### Highest priority
+- Restore Search Console connector reads by resolving the Windsor.ai Free-plan connected-account limit (7 connected accounts versus 1 permitted), then retrieve the two date-scoped Bangladesh Image and Web Search comparisons. Separately, retry live sitemap and sample `/product-image/` delivery checks when the domain is reachable.
