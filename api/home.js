@@ -1,0 +1,48 @@
+// api/home.js — wraps api/home-page.js and makes the hero image (the LCP
+// element) load fast: a real <img> instead of a CSS background, resized by
+// Vercel Image Optimization. To undo, point the "/" rewrites in vercel.json
+// back to /api/home-page.
+
+const homePage = require('./home-page');
+
+// Must match "images.sizes" in vercel.json.
+const WIDTHS = [640, 828, 1200, 1920];
+const SLIDE_RE = /<div class="slide-bg" style="background-image:url\('([^']*)'\);"><\/div>/g;
+const HERO_CSS = '<style>img.slide-bg{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;}</style>\n';
+
+function heroImg(src, index){
+  const priority = index === 0 ? 'high' : 'low';
+  // Only imgbb photos are allowed in vercel.json; anything else stays as is.
+  if(!src.startsWith('https://i.ibb.co/')){
+    return `<img class="slide-bg" src="${src}" alt="" fetchpriority="${priority}">`;
+  }
+  const url = encodeURIComponent(src.replace(/&amp;/g, '&'));
+  const at = w => `/_vercel/image?url=${url}&amp;w=${w}&amp;q=75`;
+  const srcset = WIDTHS.map(w => `${at(w)} ${w}w`).join(', ');
+  // If optimization fails (e.g. plan limit reached), show the original photo.
+  return `<img class="slide-bg" src="${at(828)}" srcset="${srcset}" sizes="100vw" alt="" fetchpriority="${priority}" data-orig="${src}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.orig;">`;
+}
+
+function optimizeHero(html){
+  if(!html.match(SLIDE_RE)) return html;
+
+  // Product photos must not compete with the hero for bandwidth.
+  html = html.split(' fetchpriority="high"').join('');
+
+  let index = 0;
+  html = html.replace(SLIDE_RE, (match, src) => heroImg(src, index++));
+
+  // Keep the server-rendered slides: without this the client script rebuilds
+  // them with CSS backgrounds and downloads the full-size originals again.
+  return html
+    .replace("slidesEl.innerHTML = '';", () => "const ssrHero = slidesEl.children.length === heroSlides.length;\n  if(!ssrHero) slidesEl.innerHTML = '';")
+    .replace("dotsEl.innerHTML = '';", () => "if(!ssrHero) dotsEl.innerHTML = '';")
+    .replace('heroSlides.forEach((s,i)=>{', () => 'if(!ssrHero) heroSlides.forEach((s,i)=>{')
+    .replace('</head>', () => HERO_CSS + '</head>');
+}
+
+module.exports = async function handler(req, res){
+  const send = res.send.bind(res);
+  res.send = body => send(typeof body === 'string' ? optimizeHero(body) : body);
+  return homePage(req, res);
+};
