@@ -41,8 +41,21 @@ function optimizeHero(html){
     .replace('</head>', () => HERO_CSS + '</head>');
 }
 
+// Homepage product cards: load a 640px WebP instead of the full-size upload.
+// Covers both the server-rendered cards and the client script that redraws them.
+function optimizeProducts(html){
+  const fallback = "this.onerror=null;this.src=this.dataset.orig;";
+  return html
+    .replace(/<img src="(https:\/\/i\.ibb\.co\/[^"]+)"( alt="[^"]*\| FASHIONISTA")/g, (match, src, alt) => {
+      const url = encodeURIComponent(src.replace(/&amp;/g, '&'));
+      return `<img src="/_vercel/image?url=${url}&amp;w=640&amp;q=75" data-orig="${src}" onerror="${fallback}"${alt}`;
+    })
+    .replace('<img src="${p.imageUrl}" alt="${p.name}', () =>
+      '<img src="${p.imageUrl.startsWith(\'https://i.ibb.co/\') ? \'/_vercel/image?url=\' + encodeURIComponent(p.imageUrl) + \'&w=640&q=75\' : p.imageUrl}" data-orig="${p.imageUrl}" onerror="' + fallback + '" alt="${p.name}');
+}
+
 module.exports = async function handler(req, res){
   const send = res.send.bind(res);
-  res.send = body => send(typeof body === 'string' ? optimizeHero(body) : body);
+  res.send = body => send(typeof body === 'string' ? optimizeProducts(optimizeHero(body)) : body);
   return homePage(req, res);
 };
