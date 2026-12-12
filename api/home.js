@@ -42,7 +42,7 @@ function optimizeHero(html){
     const sizes = firstHero[3] || '100vw';
     const preload = '<link rel="preload" as="image" href="' + href + '"' +
       (srcset ? ' imagesrcset="' + srcset + '" imagesizes="' + sizes + '"' : '') +
-      ' fetchpriority="high">\\n';
+      ' fetchpriority="high">\n';
     html = html.replace('</head>', preload + '</head>');
   }
 
