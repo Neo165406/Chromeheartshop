@@ -1,8 +1,15 @@
 {
   "regions": ["bom1"],
+  "images": {
+    "sizes": [640, 828, 1200, 1920],
+    "remotePatterns": [{ "protocol": "https", "hostname": "i.ibb.co" }],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 2678400
+  },
   "functions": {
     "api/generate-image.js": { "maxDuration": 60 },
     "api/product-page.js": { "includeFiles": "templates/product.html" },
+    "api/home.js": { "includeFiles": "templates/index.html" },
     "api/home-page.js": { "includeFiles": "templates/index.html" },
     "api/shop-page.js": { "includeFiles": "templates/shop.html" },
     "api/og-image.js": { "includeFiles": "og-image.png" }
@@ -70,7 +77,7 @@
     { "source": "/track-order", "destination": "/track-order.html" },
     { "source": "/product/:slug", "destination": "/api/product-page?slug=:slug" },
     { "source": "/product.html", "destination": "/api/product-page" },
-    { "source": "/", "destination": "/api/home-page" },
-    { "source": "/index.html", "destination": "/api/home-page" }
+    { "source": "/", "destination": "/api/home" },
+    { "source": "/index.html", "destination": "/api/home" }
   ]
 }
