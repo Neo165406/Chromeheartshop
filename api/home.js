@@ -8,7 +8,7 @@ const homePage = require('./home-page');
 // Must match "images.sizes" in vercel.json.
 const WIDTHS = [640, 828, 1200, 1920];
 const SLIDE_RE = /<div class="slide-bg" style="background-image:url\('([^']*)'\);"><\/div>/g;
-const HERO_CSS = '<style>img.slide-bg{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;}</style>\n';
+const HERO_CSS = '<style>img.slide-bg{width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;animation:none;}</style>\n';
 
 function heroImg(src, index){
   const priority = index === 0 ? 'high' : 'low';
@@ -31,6 +31,20 @@ function optimizeHero(html){
 
   let index = 0;
   html = html.replace(SLIDE_RE, (match, src) => heroImg(src, index++));
+
+  // Preload the first slide in the document head. The hero is the homepage
+  // LCP candidate; discovering it only after the large inline stylesheet
+  // delays its request on mobile. Match the rendered src/srcset exactly.
+  const firstHero = html.match(/<img class="slide-bg" src="([^"]+)"(?: srcset="([^"]+)")?(?: sizes="([^"]+)")?[^>]*fetchpriority="high"[^>]*>/);
+  if(firstHero){
+    const href = firstHero[1];
+    const srcset = firstHero[2];
+    const sizes = firstHero[3] || '100vw';
+    const preload = '<link rel="preload" as="image" href="' + href + '"' +
+      (srcset ? ' imagesrcset="' + srcset + '" imagesizes="' + sizes + '"' : '') +
+      ' fetchpriority="high">\n';
+    html = html.replace('</head>', preload + '</head>');
+  }
 
   // Keep the server-rendered slides: without this the client script rebuilds
   // them with CSS backgrounds and downloads the full-size originals again.
