@@ -59,13 +59,21 @@ function optimizeHero(html){
 // Covers both the server-rendered cards and the client script that redraws them.
 function optimizeProducts(html){
   const fallback = "this.onerror=null;this.src=this.dataset.orig;";
-  return html
+  html = html
     .replace(/<img src="(https:\/\/i\.ibb\.co\/[^"]+)"( alt="[^"]*\| FASHIONISTA")/g, (match, src, alt) => {
       const url = encodeURIComponent(src.replace(/&amp;/g, '&'));
-      return `<img src="/_vercel/image?url=${url}&amp;w=640&amp;q=75" data-orig="${src}" onerror="${fallback}"${alt}`;
+      return `<img src="/_vercel/image?url=${url}&amp;w=480&amp;q=70" data-orig="${src}" onerror="${fallback}"${alt}`;
     })
     .replace('<img src="${p.imageUrl}" alt="${p.name}', () =>
-      '<img src="${p.imageUrl.startsWith(\'https://i.ibb.co/\') ? \'/_vercel/image?url=\' + encodeURIComponent(p.imageUrl) + \'&w=640&q=75\' : p.imageUrl}" data-orig="${p.imageUrl}" onerror="' + fallback + '" alt="${p.name}');
+      '<img src="${p.imageUrl.startsWith(\'https://i.ibb.co/\') ? \'/_vercel/image?url=\' + encodeURIComponent(p.imageUrl) + \'&w=480&q=70\' : p.imageUrl}" data-orig="${p.imageUrl}" onerror="' + fallback + '" alt="${p.name}');
+
+  // Optimize all remaining direct homepage imgbb images (collage, reels and
+  // product cards with non-standard alt text) that bypassed the old matcher.
+  return html.replace(/<img\b([^>]*?)\bsrc="(https:\/\/i\.ibb\.co\/[^"]+)"([^>]*)>/gi,
+    (match, before, original, after) => {
+      const url = encodeURIComponent(original.replace(/&amp;/g, '&'));
+      return `<img${before}src="/_vercel/image?url=${url}&amp;w=480&amp;q=70" data-orig="${original}" onerror="${fallback}"${after}>`;
+    });
 }
 
 module.exports = async function handler(req, res){
