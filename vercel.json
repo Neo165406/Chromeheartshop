@@ -1,83 +1,309 @@
 {
-  "regions": ["bom1"],
+  "regions": [
+    "bom1"
+  ],
   "images": {
-    "sizes": [640, 828, 1200, 1920],
-    "remotePatterns": [{ "protocol": "https", "hostname": "i.ibb.co" }],
-    "formats": ["image/webp"],
+    "sizes": [
+      480,
+      640,
+      828,
+      1200,
+      1920
+    ],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "i.ibb.co"
+      }
+    ],
+    "formats": [
+      "image/webp"
+    ],
     "minimumCacheTTL": 2678400
   },
   "functions": {
-    "api/generate-image.js": { "maxDuration": 60 },
-    "api/product-page.js": { "includeFiles": "templates/product.html" },
-    "api/home.js": { "includeFiles": "templates/index.html" },
-    "api/home-page.js": { "includeFiles": "templates/index.html" },
-    "api/shop-page.js": { "includeFiles": "templates/shop.html" },
-    "api/og-image.js": { "includeFiles": "og-image.png" }
+    "api/generate-image.js": {
+      "maxDuration": 60
+    },
+    "api/product-page.js": {
+      "includeFiles": "templates/product.html"
+    },
+    "api/home.js": {
+      "includeFiles": "templates/index.html"
+    },
+    "api/home-page.js": {
+      "includeFiles": "templates/index.html"
+    },
+    "api/shop-page.js": {
+      "includeFiles": "templates/shop.html"
+    },
+    "api/og-image.js": {
+      "includeFiles": "og-image.png"
+    }
   },
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.fashion1sta.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.fashion1sta.com"
+        }
+      ],
       "destination": "https://fashion1sta.com/$1",
       "permanent": true
     },
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/glasses.html", "destination": "/glasses", "permanent": true },
-    { "source": "/bracelet", "destination": "/bracelets", "permanent": true },
-    { "source": "/ring", "destination": "/rings", "permanent": true },
-    { "source": "/rings.html", "destination": "/rings", "permanent": true },
-    { "source": "/bandana", "destination": "/bandanas", "permanent": true },
-    { "source": "/chain", "destination": "/chrome-heart-chains", "permanent": true },
-    { "source": "/chains", "destination": "/chrome-heart-chains", "permanent": true },
-
-    { "source": "/shop.html", "has": [{ "type": "query", "key": "category", "value": "Clothing" }], "destination": "/clothing", "permanent": true },
-    { "source": "/shop.html", "has": [{ "type": "query", "key": "category", "value": "Accessories" }], "destination": "/accessories", "permanent": true },
-    { "source": "/shop.html", "has": [{ "type": "query", "key": "category", "value": "Glasses" }], "destination": "/glasses", "permanent": true },
-    { "source": "/shop.html", "has": [{ "type": "query", "key": "category", "value": "New In" }], "destination": "/shop?category=New%20In", "permanent": true },
-    { "source": "/shop.html", "has": [{ "type": "query", "key": "category", "value": "New%20In" }], "destination": "/shop?category=New%20In", "permanent": true },
-    { "source": "/shop.html", "destination": "/shop", "permanent": true },
-
-    { "source": "/contact.html", "destination": "/contact", "permanent": true },
-    { "source": "/shipping.html", "destination": "/shipping", "permanent": true },
-    { "source": "/return-policy.html", "destination": "/return-policy", "permanent": true },
-    { "source": "/terms.html", "destination": "/terms", "permanent": true },
-    { "source": "/privacy.html", "destination": "/privacy", "permanent": true },
-    { "source": "/track-order.html", "destination": "/track-order", "permanent": true }
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/glasses.html",
+      "destination": "/glasses",
+      "permanent": true
+    },
+    {
+      "source": "/bracelet",
+      "destination": "/bracelets",
+      "permanent": true
+    },
+    {
+      "source": "/ring",
+      "destination": "/rings",
+      "permanent": true
+    },
+    {
+      "source": "/rings.html",
+      "destination": "/rings",
+      "permanent": true
+    },
+    {
+      "source": "/bandana",
+      "destination": "/bandanas",
+      "permanent": true
+    },
+    {
+      "source": "/chain",
+      "destination": "/chrome-heart-chains",
+      "permanent": true
+    },
+    {
+      "source": "/chains",
+      "destination": "/chrome-heart-chains",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "category",
+          "value": "Clothing"
+        }
+      ],
+      "destination": "/clothing",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "category",
+          "value": "Accessories"
+        }
+      ],
+      "destination": "/accessories",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "category",
+          "value": "Glasses"
+        }
+      ],
+      "destination": "/glasses",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "category",
+          "value": "New In"
+        }
+      ],
+      "destination": "/shop?category=New%20In",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "category",
+          "value": "New%20In"
+        }
+      ],
+      "destination": "/shop?category=New%20In",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/shipping.html",
+      "destination": "/shipping",
+      "permanent": true
+    },
+    {
+      "source": "/return-policy.html",
+      "destination": "/return-policy",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/track-order.html",
+      "destination": "/track-order",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "max-image-preview:large, max-snippet:-1" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "max-image-preview:large, max-snippet:-1"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     }
   ],
   "rewrites": [
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/merchant-feed.xml", "destination": "/api/merchant-feed" },
-    { "source": "/product-image/:id", "destination": "/api/product-image?id=:id" },
-    { "source": "/og.png", "destination": "/api/og-image" },
-    { "source": "/glasses", "destination": "/api/shop-page?category=Glasses" },
-    { "source": "/bracelets", "destination": "/api/shop-page?scope=bracelets" },
-    { "source": "/rings", "destination": "/api/shop-page?scope=rings" },
-    { "source": "/bandanas", "destination": "/api/shop-page?scope=bandanas" },
-    { "source": "/chrome-heart-chains", "destination": "/api/shop-page?scope=chains" },
-    { "source": "/shop", "destination": "/api/shop-page" },
-    { "source": "/clothing", "destination": "/api/shop-page?category=Clothing" },
-    { "source": "/accessories", "destination": "/api/shop-page?category=Accessories" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/shipping", "destination": "/shipping.html" },
-    { "source": "/return-policy", "destination": "/return-policy.html" },
-    { "source": "/terms", "destination": "/terms.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/track-order", "destination": "/track-order.html" },
-    { "source": "/product/:slug", "destination": "/api/product-page?slug=:slug" },
-    { "source": "/product.html", "destination": "/api/product-page" },
-    { "source": "/", "destination": "/api/home" },
-    { "source": "/index.html", "destination": "/api/home" }
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/merchant-feed.xml",
+      "destination": "/api/merchant-feed"
+    },
+    {
+      "source": "/product-image/:id",
+      "destination": "/api/product-image?id=:id"
+    },
+    {
+      "source": "/og.png",
+      "destination": "/api/og-image"
+    },
+    {
+      "source": "/glasses",
+      "destination": "/api/shop-page?category=Glasses"
+    },
+    {
+      "source": "/bracelets",
+      "destination": "/api/shop-page?scope=bracelets"
+    },
+    {
+      "source": "/rings",
+      "destination": "/api/shop-page?scope=rings"
+    },
+    {
+      "source": "/bandanas",
+      "destination": "/api/shop-page?scope=bandanas"
+    },
+    {
+      "source": "/chrome-heart-chains",
+      "destination": "/api/shop-page?scope=chains"
+    },
+    {
+      "source": "/shop",
+      "destination": "/api/shop-page"
+    },
+    {
+      "source": "/clothing",
+      "destination": "/api/shop-page?category=Clothing"
+    },
+    {
+      "source": "/accessories",
+      "destination": "/api/shop-page?category=Accessories"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/shipping",
+      "destination": "/shipping.html"
+    },
+    {
+      "source": "/return-policy",
+      "destination": "/return-policy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/track-order",
+      "destination": "/track-order.html"
+    },
+    {
+      "source": "/product/:slug",
+      "destination": "/api/product-page?slug=:slug"
+    },
+    {
+      "source": "/product.html",
+      "destination": "/api/product-page"
+    },
+    {
+      "source": "/",
+      "destination": "/api/home"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/api/home"
+    }
   ]
 }
