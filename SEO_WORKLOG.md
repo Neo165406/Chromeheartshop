@@ -185,3 +185,33 @@ Property: `sc-domain:fashion1sta.com`. Latest complete returned period: **22–2
 
 ### Highest priority
 - Restore Search Console connector reads by resolving the Windsor.ai Free-plan connected-account limit (7 connected accounts versus 1 permitted), then retrieve the two date-scoped Bangladesh Image and Web Search comparisons. Separately, retry live sitemap and sample `/product-image/` delivery checks when the domain is reachable.
+
+
+## 2026-12-14 — Scheduled weekly SEO run 6
+
+### Repository, PRs and deployment
+- Scope limited to Fashionista / `Neo165406/Chromeheartshop`; no other stores inspected or changed.
+- Current main commit: `a4d144025590147d05fcfb4cf634435e1bebb3c2` (13 Dec 2026), “Reduce homepage image transfers with optimized WebP variants” (#112). Open-PR API returned an empty list.
+- PR [#112](https://github.com/Neo165406/Chromeheartshop/pull/112) is merged. Its change set is `api/home.js` and `vercel.json`: homepage imgbb image elements are routed through Vercel Image Optimization at 480px / quality 70; 480 was added to the allowed image widths; original-image fallback is retained. Hero image handling uses responsive variants and preload. Product data, product URLs, store metadata, checkout and policies were not changed by this commit.
+- GitHub combined status for main commit reports Vercel `success`: [deployment](https://vercel.com/stardust-ce75/chromeheartshop/4mYV8ukAZZsR1XxVAkedHTGX2MV3).
+- Scheduled live-sitemap workflow run [#55](https://github.com/Neo165406/Chromeheartshop/actions/runs/49138322380) completed `success` on 13 Dec 2026 17:06 UTC. Its script successfully fetched `https://fashion1sta.com/sitemap.xml`, checked for a `<urlset` root and required more than five `<loc>` entries. The workflow does not validate image entries or individual product image delivery.
+
+### Search Console availability
+- Confirmed `sc-domain:fashion1sta.com` remains among connected Search Console accounts.
+- Requested Bangladesh Image and Web Search metrics for 4–10 Dec 2026 against 27 Nov–3 Dec 2026, including totals, query and landing-page breakdowns. All reads were rejected: 7 connected accounts (6 Search Console + 1 Merchant Center) exceed the Windsor.ai Free-plan allowance of 1.
+- Clicks, impressions, CTR, average position, query/page rows and indexing signals are unavailable, not zero. No current performance comparison or ranking claim is made. Merchant Center inventory could not be refreshed; no product-specific optimization was attempted.
+
+### Technical review and verification limits
+- Reviewed current `api/home.js` and `vercel.json` against PR #112's merged diff. The homepage optimizer covers direct `i.ibb.co` image elements, requests WebP variants at 480px / quality 70, preserves original URL fallback, and uses the Vercel image configuration. No clear source-level SEO regression was identified in the reviewed change.
+- The PR description records prior PageSpeed findings of 837 KiB potential image-delivery savings and requests preview rendering/PageSpeed validation. This run did not independently reproduce those measurements or verify rendered image quality, so no performance gain is claimed.
+- Direct live opens of the homepage and sitemap through the available web client failed. The successful scheduled GitHub sitemap workflow is independent evidence that the sitemap endpoint was fetchable at 13 Dec 17:06 UTC; it does not prove current availability or image endpoint health on 14 Dec.
+- Source-level crawl, canonical, redirect, robots, product schema, product image sitemap and slug-routing behavior had no new relevant code changes since the previous review; these were not redundantly re-audited. PageSpeed/Core Web Vitals remain unavailable.
+
+### Changes, affected URLs and blockers
+- No SEO code changes or new PR were warranted. PR #112 was already merged before this run; no merge action was taken.
+- PR #112 affects homepage image requests on `/`; no product URLs or product image schema were changed.
+- No product/catalogue, price, stock, customer/order, payment, cart, checkout, credentials, access-control, security-setting or business-policy data was touched.
+- Work-log-only update records this run; no deployment is implied by this documentation change.
+
+### Highest priority
+- Restore Windsor.ai Search Console reads by resolving the connected-account cap. Separately, run a current mobile PageSpeed comparison and inspect actual homepage rendered image requests/quality after live access is restored. Do not infer an SEO ranking effect from image-byte optimization alone.
