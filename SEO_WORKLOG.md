@@ -215,3 +215,39 @@ Property: `sc-domain:fashion1sta.com`. Latest complete returned period: **22–2
 
 ### Highest priority
 - Restore Windsor.ai Search Console reads by resolving the connected-account cap. Separately, run a current mobile PageSpeed comparison and inspect actual homepage rendered image requests/quality after live access is restored. Do not infer an SEO ranking effect from image-byte optimization alone.
+
+
+
+## 2026-12-21 — Scheduled weekly SEO run 7
+
+### Repository, open PR and deployment
+- Scope restricted to Fashionista / `Neo165406/Chromeheartshop`; no other stores inspected or changed.
+- Main HEAD: `636c51c77ed675545cfa9116ef8e674d43240dcb`, a documentation-only SEO work-log commit dated 14 Dec 2026. Main combined status reports Vercel `success`: https://vercel.com/stardust-ce75/chromeheartshop/7GVHyaYkkfGomYMJxMZMNNaWoLgq.
+- One open PR: [#113](https://github.com/Neo165406/Chromeheartshop/pull/113), “Add scheduled AI-powered Fashionista SEO audit”. Head `c523a4fe3f98c586a6220c52e33b976114de4722`; GitHub reports mergeable. Its diff adds only `.github/workflows/fashionista-ai-seo-audit.yml` (126 lines), a daily public-crawl/Gemini workflow using `GEMINI_API_KEY`.
+- PR head combined status reports only Vercel `success`; no GitHub Actions PR run was returned for the head SHA, and push-event run lookup returned none. The returned workflow run #56 is a separate successful product-content audit and does not validate PR #113. Review-thread list and submitted-review list are empty; this does not establish approval. The PR description itself says a first live run is required to validate Gemini model access, API quota and report artifact.
+- Decision: leave PR #113 open. Do not merge because its required first-run validation is absent and the workflow depends on an Actions secret whose existence/access has not been verified. No branch protection bypass or merge was attempted. The daily schedule is also broader than the weekly reporting cadence; retain for owner review rather than silently enabling unvalidated scheduled external API calls.
+
+### Search Console and sitemap
+- Confirmed connected property `sc-domain:fashion1sta.com` remains present.
+- Search Analytics pulls for Bangladesh Image Search and Web Search, totals, queries and landing pages, requested for 13–19 Dec 2026, were rejected by Windsor.ai: 7 connected accounts (6 Search Console + 1 Merchant Center) exceed the Free-plan allowance of 1. Therefore latest complete 7-day comparison (13–19 Dec vs 6–12 Dec) and all clicks, impressions, CTR, position, queries and pages are unavailable, not zero.
+- Windsor.ai provides two self-service routes in its rejection: upgrade to Basic at https://onboard.windsor.ai/connect?next=/app/pricing%23p%3Dbasic&user=MjE0ODcxMzYyOA.hSP63Q6JilNEMr__iE-1oPKHMIg or disconnect 6 accounts at https://onboard.windsor.ai/connect?next=/app/plan-accounts&user=MjE0ODcxMzYyOA.hSP63Q6JilNEMr__iE-1oPKHMIg, then wait one minute and retry.
+- Search Console sitemap listing succeeded: one sitemap, `https://fashion1sta.com/sitemap.xml`; last submitted 19 Oct 2026, last downloaded 20 Dec 2026 21:46:47 UTC, pending=false, errors=0, warnings=0.
+- URL inspection succeeded for homepage: PASS, Submitted and indexed, last crawled 20 Dec 2026 18:25:36 UTC, robots allowed, page fetch successful, Google and user canonicals both `https://fashion1sta.com/`.
+- URL inspection succeeded for `/glasses`: PASS, Submitted and indexed, last crawled 10 Dec 2026 10:21:18 UTC, robots allowed, fetch successful, Google and user canonical agree; Breadcrumbs rich result returned with unnamed item.
+- URL inspection succeeded for `/product/retro-y2k-star-glass`: PASS, Submitted and indexed, last crawled 9 Dec 2026 23:43:49 UTC, robots allowed, fetch successful, Google and user canonicals agree. Product snippets and Merchant listings detected. Google reports Product snippet warnings for missing `review` and `aggregateRating`; no review/rating data was fabricated or added. Merchant listings reported no issues.
+
+### Source checks and scope
+- Re-read `robots.txt`: general crawl allowed; admin, checkout and saved pages disallowed; sitemap directive points to the no-www HTTPS sitemap.
+- Re-read `api/sitemap.js`: sitemap product and image entries are built from Firestore product records, using real `imageUrl` and deduplicated `images[]` URLs; category/landing pages are conditionally included based on product fields. This is source inspection, not a fresh live image-entry parse.
+- Re-read `api/home.js`: hero and homepage product image optimization logic is present, with responsive hero variants and original-image fallback. No new change identified.
+- No new source-level issue justified a code change. Current live catalogue/inventory data was not retrieved; no specific product/category was optimized. No live `/product-image/` MIME/HTTP sample was performed this run.
+- PageSpeed/Core Web Vitals were not retrieved. No performance claim is made.
+
+### Changes, checks and blockers
+- No SEO code changes, feature branch, or new PR created. PR #113 remains open and unmerged.
+- Updated only this work log. No product, price, stock, customer/order, payment, checkout/cart, credentials, access-control, security, or policy data was touched.
+- Main Vercel status is confirmed for the current main HEAD noted above; this documentation update itself has not yet been deployed or status-checked.
+
+### Highest priority
+- Restore Search Console reads by upgrading Windsor.ai or disconnecting 6 connected accounts; then rerun both date-scoped Bangladesh Image and Web Search comparisons.
+- Keep PR #113 open until the owner confirms the Actions secret is configured and a first live workflow run verifies Gemini access and artifact upload; do not merge based on Vercel status alone.
