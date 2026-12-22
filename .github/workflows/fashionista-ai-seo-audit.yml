@@ -1,0 +1,126 @@
+name: Fashionista AI SEO Audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:00 Bangladesh time (UTC+6)
+    - cron: "0 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fashionista-ai-seo-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Collect public site signals
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, re, urllib.request, urllib.error
+          from html.parser import HTMLParser
+          from datetime import datetime, timezone
+
+          BASE = "https://fashion1sta.com"
+          class PageParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.title = False
+                  self.title_text = []
+                  self.h1 = []
+                  self.in_h1 = False
+                  self.meta = []
+                  self.links = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "title": self.title = True
+                  if tag == "h1": self.in_h1 = True
+                  if tag == "meta" and (a.get("name") or a.get("property")) in ("description", "og:title", "og:description"):
+                      self.meta.append({"key": a.get("name") or a.get("property"), "content": a.get("content", "")})
+                  if tag == "link" and a.get("rel") == "canonical":
+                      self.meta.append({"key": "canonical", "content": a.get("href", "")})
+                  if tag == "a" and a.get("href", "").startswith("/"):
+                      self.links.append(a["href"])
+              def handle_endtag(self, tag):
+                  if tag == "title": self.title = False
+                  if tag == "h1": self.in_h1 = False
+              def handle_data(self, data):
+                  if self.title: self.title_text.append(data.strip())
+                  if self.in_h1 and data.strip(): self.h1.append(data.strip())
+
+          def fetch(url):
+              req = urllib.request.Request(url, headers={"User-Agent":"Fashionista-Automated-SEO-Audit/1.0"})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      body = r.read(2_000_000).decode("utf-8", "replace")
+                      return {"status": r.status, "url": r.geturl(), "body": body}
+              except Exception as e:
+                  return {"error": str(e), "url": url}
+
+          home = fetch(BASE + "/")
+          sitemap = fetch(BASE + "/sitemap.xml")
+          robots = fetch(BASE + "/robots.txt")
+          parsed = PageParser()
+          if "body" in home: parsed.feed(home["body"])
+          sitemap_urls = re.findall(r"<loc>(.*?)</loc>", sitemap.get("body", ""), re.I)
+          facts = {
+              "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+              "homepage": {k:v for k,v in home.items() if k != "body"},
+              "title": " ".join(parsed.title_text),
+              "h1": parsed.h1[:10],
+              "metadata": parsed.meta[:30],
+              "internal_links_sample": sorted(set(parsed.links))[:40],
+              "sitemap": {k:v for k,v in sitemap.items() if k != "body"},
+              "sitemap_url_count": len(sitemap_urls),
+              "sitemap_sample": sitemap_urls[:30],
+              "robots": {k:v for k,v in robots.items() if k != "body"},
+              "robots_excerpt": robots.get("body", "")[:4000]
+          }
+          os.makedirs("audit-output", exist_ok=True)
+          with open("audit-output/site-facts.json", "w") as f:
+              json.dump(facts, f, indent=2, ensure_ascii=False)
+
+          key = os.environ.get("GEMINI_API_KEY", "")
+          if not key:
+              raise SystemExit("GEMINI_API_KEY secret is missing. Add it in Settings > Secrets and variables > Actions.")
+          prompt = """You are a cautious technical SEO auditor. Analyze only the supplied crawl facts for https://fashion1sta.com/.
+          Separate verified observations from hypotheses. Do not claim Google Search Console data, rankings, indexing, backlinks, traffic, or Core Web Vitals because none are supplied.
+          Prioritize issues by impact and confidence. Recommend checks/fixes, but do not invent facts or edit code.
+          Include: Executive summary; Verified findings; Potential issues needing validation; Prioritized next actions; Evidence and limitations.
+          Keep the report concise and actionable. Source facts:
+          """ + json.dumps(facts, ensure_ascii=False)
+          payload = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.2,"maxOutputTokens":3000}}
+          req = urllib.request.Request(
+              "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type":"application/json","x-goog-api-key":key},
+              method="POST"
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=90) as response:
+                  result = json.loads(response.read().decode())
+              text = "\n".join(p.get("text","") for c in result.get("candidates",[]) for p in c.get("content",{}).get("parts",[]) if p.get("text"))
+              if not text:
+                  raise RuntimeError("Gemini returned no text: " + json.dumps(result)[:1000])
+          except urllib.error.HTTPError as e:
+              details = e.read().decode("utf-8", "replace")
+              raise SystemExit(f"Gemini API error {e.code}: {details[:1500]}")
+          with open("audit-output/AI-SEO-REPORT.md", "w") as f:
+              f.write("# Fashionista AI SEO Audit\n\n")
+              f.write("Generated automatically from public website crawl facts.\n\n")
+              f.write(text + "\n")
+          print("Audit completed. Report saved to audit-output/AI-SEO-REPORT.md")
+          PY
+
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: fashionista-ai-seo-audit
+          path: audit-output/
+          retention-days: 14
