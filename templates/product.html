@@ -214,6 +214,7 @@ src="https://www.facebook.com/tr?id=1174207832030037&ev=PageView&noscript=1"
 </div>
 
 <script type="module">
+import { trackMetaEvent } from '/js/meta-pixel.js';
 // Cart/favorites are loaded dynamically (not as static imports) so that if
 // either module fails to load — wrong path, network hiccup, whatever —
 // it's a catchable error instead of silently killing this entire script.
@@ -655,6 +656,14 @@ function productImageAlt(product, index){
 
 function renderProduct(product, similar, reviews){
   currentProduct = product;
+  trackMetaEvent('ViewContent', {
+    content_ids: [String(product.id)],
+    content_type: 'product',
+    content_name: String(product.name || ''),
+    content_category: String(product.category || ''),
+    value: Math.max(0, Number(product.price) || 0),
+    currency: 'BDT'
+  });
   selectedSize = null;
   const root = document.getElementById('productRoot');
 
@@ -772,7 +781,7 @@ function renderProduct(product, similar, reviews){
     if(!sizeOk()) return;
     if(!cartApi){ alert('Cart is still loading — try again in a moment, or use Buy Now.'); return; }
     for(let i=0;i<qty;i++){
-      cartApi.addToCart(cartItem());
+      cartApi.addToCart(cartItem(), i === qty - 1, qty);
     }
     cartApi.showToast(`Added ${qty} × "${product.name}"${selectedSize?` (${selectedSize})`:''} to cart`);
   });
@@ -780,7 +789,7 @@ function renderProduct(product, similar, reviews){
     if(!sizeOk()) return;
     if(cartApi){
       for(let i=0;i<qty;i++){
-        cartApi.addToCart(cartItem());
+        cartApi.addToCart(cartItem(), i === qty - 1, qty);
       }
       // Buy Now goes straight to checkout — no need to open the cart
       // drawer and make the shopper click a second "Checkout" button.
