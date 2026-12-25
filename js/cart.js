@@ -7,6 +7,7 @@
 
 // Every page that uses the cart also gets the shared site footer (js/footer.js).
 import './footer.js';
+import { trackMetaEvent } from './meta-pixel.js';
 // ...and the working menu-drawer product search (js/search.js). Loaded dynamically so a
 // problem in search can never break the cart or the rest of the page.
 import('./search.js').catch((e)=>console.error('Search failed to load:', e));
@@ -55,7 +56,7 @@ function saveCart(cart){
   localStorage.setItem(CART_KEY, JSON.stringify(cart));
   updateCartBadge();
 }
-export function addToCart(item){
+export function addToCart(item, shouldTrackMeta = true, eventQuantity = 1){
   const cart = getCart();
   const key = item.size ? `${item.id}__${item.size}` : item.id;
   const existing = cart.find(c=>itemKey(c)===key);
@@ -63,6 +64,13 @@ export function addToCart(item){
   else { cart.push({...item, key, qty:1}); }
   saveCart(cart);
   renderCartDrawer();
+  if(shouldTrackMeta) trackMetaEvent('AddToCart', {
+    content_ids: [String(item.id)],
+    content_type: 'product',
+    contents: [{ id: String(item.id), quantity: Math.max(1, Number(eventQuantity) || 1), item_price: Math.max(0, Number(item.price) || 0) }],
+    value: Math.max(0, Number(item.price) || 0) * Math.max(1, Number(eventQuantity) || 1),
+    currency: 'BDT'
+  });
 }
 export function removeFromCart(key){
   saveCart(getCart().filter(c=>itemKey(c)!==key));
