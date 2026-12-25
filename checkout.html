@@ -179,6 +179,7 @@ src="https://www.facebook.com/tr?id=1174207832030037&ev=PageView&noscript=1"
 </div>
 
 <script type="module">
+import { trackMetaEvent, productContents } from '/js/meta-pixel.js';
 let fbApi = null;
 let cartApi = null;
 let currentCart = [];
@@ -470,6 +471,14 @@ function renderCheckout(cart){
   });
 
   updateTotals();
+  trackMetaEvent('InitiateCheckout', {
+    content_ids: currentCart.map(item => String(item.id)),
+    content_type: 'product',
+    contents: productContents(currentCart),
+    num_items: currentCart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0),
+    value: getSubtotal(),
+    currency: 'BDT'
+  });
   document.getElementById('placeBtn').addEventListener('click', ()=>placeOrder());
 }
 
@@ -615,6 +624,16 @@ async function placeOrder(){
       createdAt: fb.serverTimestamp()
     });
     orderId = orderRef.id;
+    // COD order is counted only after the order has been saved successfully.
+    trackMetaEvent('Purchase', {
+      content_ids: cart.map(item => String(item.id)),
+      content_type: 'product',
+      contents: productContents(cart),
+      num_items: cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0),
+      value: grandTotal,
+      currency: 'BDT',
+      order_id: orderNumber
+    }, orderId);
   }catch(e){
     console.error('Order logging failed (continuing anyway):', e);
     saveError = (((e && e.code) ? e.code : 'error') + ': ' + ((e && e.message) ? e.message : String(e))).slice(0, 200);
